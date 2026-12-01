@@ -1,3 +1,6 @@
+# Build the IOC application and its EPICS configuration.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 TOP = .
 include $(TOP)/configure/CONFIG
 

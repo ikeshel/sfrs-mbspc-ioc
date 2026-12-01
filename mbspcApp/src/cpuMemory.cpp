@@ -1,3 +1,6 @@
+// Sample Debian CPU, memory, swap, and uptime metrics from procfs.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #include "cpuMemory.h"
 
 #include <algorithm>

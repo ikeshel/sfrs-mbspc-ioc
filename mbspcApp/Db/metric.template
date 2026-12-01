@@ -1,3 +1,6 @@
+# Defines an analog input record for a sampled host metric.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 record(ai, "$(P):$(SUFFIX)") {
     field(DESC, "$(DESC)")
     field(DTYP, "MBS PC health")

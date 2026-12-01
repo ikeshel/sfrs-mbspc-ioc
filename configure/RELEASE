@@ -1,2 +1,5 @@
+# Set the default EPICS Base path and load a local installation override.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 EPICS_BASE = /usr/local/epics/base
 -include $(TOP)/configure/RELEASE.local

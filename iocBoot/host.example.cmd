@@ -1,3 +1,6 @@
+# Example host configuration for polling, interfaces, and filesystems.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 on error break
 
 # PV prefix, host/network interval, temperature/filesystem interval (seconds).

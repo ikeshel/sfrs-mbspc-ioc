@@ -1,3 +1,6 @@
+# Starts and supervises the MBS PC IOC at boot.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 [Unit]
 Description=Super-FRS MBS PC health IOC
 Wants=network-online.target

@@ -1,3 +1,6 @@
+// Poll host metrics and publish them through EPICS device support.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #include <chrono>
 #include <cmath>
 #include <exception>

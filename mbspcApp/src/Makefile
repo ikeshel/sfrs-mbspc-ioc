@@ -1,3 +1,6 @@
+# Build the MBS PC monitoring IOC and its database definitions.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 TOP = ../..
 include $(TOP)/configure/CONFIG
 

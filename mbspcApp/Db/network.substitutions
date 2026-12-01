@@ -1,3 +1,6 @@
+# Defines the link, traffic, error, and drop records for one network interface.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 file "state.template" {
     { SUFFIX="LINK", KEY="link", DESC="Network link", ZERO="Down", ONE="Up", ZSV="MAJOR" }
 }

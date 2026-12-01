@@ -1,5 +1,17 @@
+# Select the EPICS Base installation and load its build configuration.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
+MBSPC_EPICS_BASE_ENV := $(EPICS_BASE)
 include $(TOP)/configure/RELEASE
 
+# Base requires the selected path to come from a makefile assignment.
+ifneq ($(strip $(MBSPC_EPICS_BASE_ENV)),)
+  EPICS_BASE := $(MBSPC_EPICS_BASE_ENV)
+endif
+
 CONFIG = $(EPICS_BASE)/configure
+ifeq ($(wildcard $(CONFIG)/CONFIG),)
+  $(error EPICS_BASE="$(EPICS_BASE)" does not contain configure/CONFIG. Export EPICS_BASE or set it in configure/RELEASE.local)
+endif
 include $(CONFIG)/CONFIG
 INSTALL_LOCATION = $(TOP)

@@ -1,3 +1,6 @@
+# Defines the host CPU, memory, swap, temperature, and uptime records.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 file "metric.template" {
     pattern { SUFFIX,           SOURCE, KEY,               DESC,                       UNIT,      PREC, HOPR }
             { "CPU:BUSY",       host,   "cpu:busy",         "CPU utilization",          "%",       1,    100 }

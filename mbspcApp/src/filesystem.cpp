@@ -1,3 +1,6 @@
+// Sample filesystem capacity, mount status, and access mode on Debian.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #include "filesystem.h"
 
 #include <cerrno>

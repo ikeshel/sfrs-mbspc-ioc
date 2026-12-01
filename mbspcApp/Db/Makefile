@@ -1,3 +1,6 @@
+# Builds and installs the EPICS record databases and access rules.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 TOP = ../..
 include $(TOP)/configure/CONFIG
 

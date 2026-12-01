@@ -1,3 +1,6 @@
+// Declare the host CPU, memory, swap, and uptime collector.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #ifndef MBSPC_CPU_MEMORY_H
 #define MBSPC_CPU_MEMORY_H
 

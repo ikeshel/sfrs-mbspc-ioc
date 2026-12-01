@@ -1,3 +1,6 @@
+# Grants read-only Channel Access to the IOC records.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 ASG(DEFAULT) {
     RULE(1, READ)
 }

@@ -1,3 +1,6 @@
+// Declare the Linux network and CPU temperature collectors.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #ifndef MBSPC_NETWORK_TEMPERATURE_H
 #define MBSPC_NETWORK_TEMPERATURE_H
 

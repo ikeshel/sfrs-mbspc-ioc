@@ -672,3 +672,9 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+----- Project notice -----
+
+This file contains the GNU General Public License, version 3, for the
+Super-FRS MBS PC monitoring IOC.
+Project author: Irakli Keshelashvili <i.keshelashvili@gsi.de>

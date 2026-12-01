@@ -1,3 +1,6 @@
+// Start the IOC in interactive or headless mode.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #include <cstdio>
 #include <cstring>
 

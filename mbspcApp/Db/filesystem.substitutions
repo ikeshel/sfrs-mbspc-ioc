@@ -1,3 +1,6 @@
+# Defines the capacity, mount, and access records for one filesystem.
+# Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 file "metric.template" {
     { SUFFIX="FREE", KEY="free", DESC="Available filesystem space", UNIT="GiB", PREC=2 }
     { SUFFIX="FREE_PCT", KEY="free_pct", DESC="Available filesystem fraction", UNIT="%", PREC=1,

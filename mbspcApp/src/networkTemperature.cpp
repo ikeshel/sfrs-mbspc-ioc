@@ -1,3 +1,6 @@
+// Sample network link, counters, and CPU temperature from Linux sysfs.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #include "networkTemperature.h"
 
 #include <fstream>

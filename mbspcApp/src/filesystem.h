@@ -1,3 +1,6 @@
+// Declare the filesystem capacity and mount status collector.
+// Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 #ifndef MBSPC_FILESYSTEM_H
 #define MBSPC_FILESYSTEM_H
 

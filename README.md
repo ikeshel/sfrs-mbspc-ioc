@@ -2,15 +2,18 @@
 
 Read-only EPICS Channel Access IOC for the Debian 13 computers that run Super-FRS detector readout. Run one IOC on each PC so the measurements reflect that host's kernel and mount table.
 
+Author: Irakli Keshelashvili <i.keshelashvili@gsi.de>
+
 ## Build and run
 
-Build with EPICS Base 7, GNU Make, Perl, and a C++17 compiler. The IOC was built with EPICS Base 7.0.10 on Debian 13. Set `EPICS_BASE` to an installed Base directory.
+Build with EPICS Base 7, GNU Make, Perl, and a C++17 compiler. The IOC was built with EPICS Base 7.0.10 on Debian 13. If your shell already exports `EPICS_BASE`, build directly.
 
 ```sh
-printf 'EPICS_BASE = /usr/local/epics/base\n' > configure/RELEASE.local
 make -j"$(nproc)"
 bin/linux-x86_64/mbspc iocBoot/st.cmd
 ```
+
+To select a Base installation for one build, use `EPICS_BASE=/path/to/epics-base make`. With no environment setting, Make uses `EPICS_BASE` from `configure/RELEASE.local` if present, or defaults to `/usr/local/epics/base`.
 
 Run the IOC from the application directory. The example configuration publishes under `SFRS:MBS:TEST` and monitors `/` and `/var/log`. For a readout PC, copy [the example host configuration](iocBoot/host.example.cmd) and set:
 
