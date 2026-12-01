@@ -63,26 +63,36 @@ A down link or missing required mount has a MAJOR alarm. Free space at or below 
 
 Missing readings and samples older than three polling intervals carry `READ/INVALID`. Use alarm severity when consuming a value. An unmounted required filesystem reports invalid capacity until it is mounted. A filesystem that is slow to respond has its own sampling thread, so other metrics continue to update.
 
-## Channel Access on a shared host
+## Channel Access
 
-On a MUSIC PC that also runs the HV IOC, give the MBSPC IOC its own Channel Access server port. If both IOCs share the configured port, EPICS can assign MBSPC a dynamic TCP port while both still share the UDP discovery port. This makes unicast searches unreliable. [EPICS Channel Access troubleshooting](https://docs.epics-controls.org/en/latest/ca-ref/troubleshooting.html#unicast-addresses-in-the-epics-ca-addr-list-does-not-reliably-contact-servers-sharing-the-same-udp-port-on-the-same-host)
+Every MBSPC IOC defaults to Channel Access port `5064`. On the MUSIC PCs `x86l-260` and `x86l-261`, the server ports are:
 
-MBSPC selects `5068` by default on the MUSIC PCs `x86l-260` and `x86l-261`, where HV already uses `5064` and `5066`. The selection comes from the short system hostname. Other hosts use the usual EPICS port selection.
+| IOC | Server port |
+|---|---|
+| MBSPC | `5064` |
+| MUSIC PHV | `5066` |
+| MUSIC NHV | `5068` |
 
-Use `5068` where site policy permits it. IANA lists `5068/tcp` for Bitforest Data Service and `5068/udp` as reserved. After updating the checkout, exit the current MBSPC IOC and rebuild it. Check that `5068` is free for both TCP and UDP before restarting on a MUSIC PC. [IANA port registry](https://www.iana.org/assignments/service-names-port-numbers?search=5068)
+On each MUSIC PC, stop the old MBSPC instance before moving NHV to `5068`. Set `EPICS_CAS_SERVER_PORT=5068` in the NHV launch environment or set it in the NHV startup script before `iocInit`. Start MBSPC on `5064` once NHV has released it. Use `5068` where site policy permits it. IANA lists `5068/tcp` for Bitforest Data Service and `5068/udp` as reserved. [IANA port registry](https://www.iana.org/assignments/service-names-port-numbers?search=5068)
+
+The PLSCI detector IOC also defaults to `5064`. If it shares a host with MBSPC, give the detector IOC a separate port or bind the two IOCs to distinct interface addresses. If two IOCs share the same configured port and address, EPICS can assign one a dynamic TCP port while both share the UDP discovery port. This makes unicast searches unreliable. [EPICS Channel Access troubleshooting](https://docs.epics-controls.org/en/latest/ca-ref/troubleshooting.html#unicast-addresses-in-the-epics-ca-addr-list-does-not-reliably-contact-servers-sharing-the-same-udp-port-on-the-same-host)
+
+After updating the checkout, exit the current MBSPC IOC and rebuild it. Check that `5064` is free for both TCP and UDP on the intended interface before restarting.
 
 ```sh
 make
-ss -ltnu 'sport = :5068'
+ss -ltnu 'sport = :5064'
 bin/linux-x86_64/mbspc iocBoot/st.cmd
 ```
 
-An explicit `EPICS_CAS_SERVER_PORT` in the launch environment or the per-host `host.cmd` takes precedence. For a persistent override, add an `epicsEnvSet` for that variable to `host.cmd` with the chosen port. The IOC loads it before `iocInit`, including when systemd starts the IOC. In the IOC shell, `epicsEnvShow("RSRV_SERVER_PORT")` reports the TCP port that was actually bound.
+A nonempty `EPICS_CAS_SERVER_PORT` in the launch environment or the per-host `host.cmd` takes precedence. For a persistent override, add an `epicsEnvSet` for that variable to `host.cmd` with the chosen port. The IOC loads it before `iocInit`, including when systemd starts the IOC. In the IOC shell, `epicsEnvShow("RSRV_SERVER_PORT")` reports the TCP port that was actually bound.
 
-Append `x86l-260:5068 x86l-261:5068` to the existing Channel Access discovery list for operator clients and the archiver, using names or IP addresses that resolve from those machines. Channel Access uses UDP for discovery and TCP for data on port `5068`. From a client, verify the connection to the selected port with `cainfo`. [EPICS Channel Access configuration](https://docs.epics-controls.org/en/latest/ca-ref/configuration.html)
+Add each MBSPC host's `:5064` endpoint to the operator clients' and archiver's Channel Access discovery lists, using names or IP addresses that resolve from those machines. On MUSIC PCs, include `:5066` for PHV and `:5068` for NHV. Use each other detector IOC's configured discovery address.
+
+Channel Access uses UDP for discovery and TCP for data. From a client, verify the MBSPC connection to `5064` with `cainfo`. [EPICS Channel Access configuration](https://docs.epics-controls.org/en/latest/ca-ref/configuration.html)
 
 ```sh
-env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:5068 \
+env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:5064 \
   cainfo -w 3 SFRS:X86L-260:MBSPC:UPTIME
 ```
 

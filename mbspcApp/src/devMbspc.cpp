@@ -215,7 +215,7 @@ bool validPvPart(std::string_view value, std::size_t limit, bool allowColon = fa
     return !allowColon || (value.front() != ':' && value.back() != ':');
 }
 
-std::string shortHostname()
+std::string hostnamePrefix()
 {
     char hostname[HOST_NAME_MAX + 1]{};
     if (gethostname(hostname, sizeof(hostname)) != 0)
@@ -223,18 +223,13 @@ std::string shortHostname()
 
     std::string name(hostname);
     name = name.substr(0, name.find('.'));
+    if (!validPvPart(name, maxPrefixLength))
+        return {};
+
     for (char& ch : name) {
         if (ch >= 'a' && ch <= 'z')
             ch = static_cast<char>(ch - 'a' + 'A');
     }
-    return name;
-}
-
-std::string hostnamePrefix()
-{
-    const auto name = shortHostname();
-    if (!validPvPart(name, maxPrefixLength))
-        return {};
 
     std::string prefix = "SFRS:" + name + ":MBSPC";
     if (prefix.size() > maxPrefixLength)
@@ -358,13 +353,9 @@ void prepare(const iocshArgBuf*)
         return;
     }
 
-    // The MUSIC nodes already run HV IOCs on the other CA ports.
     const char* serverPort = std::getenv(EPICS_CAS_SERVER_PORT.name);
-    if (!serverPort || !*serverPort) {
-        const auto host = shortHostname();
-        if (host == "X86L-260" || host == "X86L-261")
-            epicsEnvSet(EPICS_CAS_SERVER_PORT.name, "5068");
-    }
+    if (!serverPort || !*serverPort)
+        epicsEnvSet(EPICS_CAS_SERVER_PORT.name, "5064");
 }
 
 void mbspcRegistrar()
