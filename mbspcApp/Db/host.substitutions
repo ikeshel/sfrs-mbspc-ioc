@@ -1,0 +1,13 @@
+file "metric.template" {
+    pattern { SUFFIX,           SOURCE, KEY,               DESC,                       UNIT,      PREC, HOPR }
+            { "CPU:BUSY",       host,   "cpu:busy",         "CPU utilization",          "%",       1,    100 }
+            { "CPU:BUSIEST",    host,   "cpu:busiest",      "Busiest logical CPU",      "%",       1,    100 }
+            { "CPU:IOWAIT",     host,   "cpu:iowait",       "CPU I/O wait",             "%",       1,    100 }
+            { "CPU:TEMP",       temp,   "cpu_temp",         "Highest CPU temperature",  "degC",    1,    0   }
+            { "MEM:AVAILABLE",  host,   "mem:available",   "Available RAM",            "MiB",     1,    0   }
+            { "MEM:AVAILABLE_PCT", host,"mem:available_pct","Available RAM fraction",  "%",       1,    100 }
+            { "SWAP:USED",      host,   "swap:used",        "Used swap",                "MiB",     1,    0   }
+            { "SWAP:IN_RATE",   host,   "swap:in_rate",     "Swap pages read",          "pages/s", 2,    0   }
+            { "SWAP:OUT_RATE",  host,   "swap:out_rate",    "Swap pages written",       "pages/s", 2,    0   }
+            { "UPTIME",         host,   "uptime",           "Time since host boot",     "s",       0,    0   }
+}

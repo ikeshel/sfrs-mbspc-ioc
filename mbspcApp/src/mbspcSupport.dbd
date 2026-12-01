@@ -1,0 +1,3 @@
+device(ai, INST_IO, devMbspcAi, "MBS PC health")
+device(bi, INST_IO, devMbspcBi, "MBS PC health")
+registrar(mbspcRegistrar)

@@ -1,0 +1,19 @@
+[Unit]
+Description=Super-FRS MBS PC health IOC
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sfrs-mbspc-ioc
+Environment=MBSPC_CONFIG=/etc/sfrs-mbspc-ioc/host.cmd
+ExecStart=/opt/sfrs-mbspc-ioc/bin/linux-x86_64/mbspc -n iocBoot/st.cmd
+User=mbspc
+Group=mbspc
+NoNewPrivileges=yes
+Nice=5
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

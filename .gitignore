@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# EPICS build output and local Base configuration
+/bin/
+/db/
+/dbd/
+O.*/
+/configure/RELEASE.local
+/.iocsh_history

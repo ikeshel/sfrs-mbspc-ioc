@@ -1,0 +1,10 @@
+file "metric.template" {
+    { SUFFIX="FREE", KEY="free", DESC="Available filesystem space", UNIT="GiB", PREC=2 }
+    { SUFFIX="FREE_PCT", KEY="free_pct", DESC="Available filesystem fraction", UNIT="%", PREC=1,
+      HOPR=100, LOW=15, LOLO=5, LSV="$(LOW_SEVERITY)", LLSV="$(LOLO_SEVERITY)", HYST=1 }
+}
+
+file "state.template" {
+    { SUFFIX="MOUNTED", KEY="mounted", DESC="Path is a mount point", ZERO="No", ONE="Yes", ZSV="$(MISSING)" }
+    { SUFFIX="READONLY", KEY="readonly", DESC="Filesystem access", ZERO="Read/write", ONE="Read-only" }
+}

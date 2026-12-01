@@ -1,0 +1,17 @@
+file "state.template" {
+    { SUFFIX="LINK", KEY="link", DESC="Network link", ZERO="Down", ONE="Up", ZSV="MAJOR" }
+}
+
+file "metric.template" {
+    pattern { SUFFIX,            KEY,                DESC,               UNIT,  PREC }
+            { "RX_BYTES_RATE",   "rx_bytes_rate",    "Receive byte rate", "B/s", 1 }
+            { "TX_BYTES_RATE",   "tx_bytes_rate",    "Send byte rate",    "B/s", 1 }
+            { "RX_ERRORS",       "rx_errors",        "Receive errors",   "",    0 }
+            { "TX_ERRORS",       "tx_errors",        "Send errors",      "",    0 }
+            { "RX_DROPPED",      "rx_dropped",       "Receive drops",    "",    0 }
+            { "TX_DROPPED",      "tx_dropped",       "Send drops",       "",    0 }
+            { "RX_ERRORS_RATE",  "rx_errors_rate",   "Receive errors/s", "1/s", 2 }
+            { "TX_ERRORS_RATE",  "tx_errors_rate",   "Send errors/s",    "1/s", 2 }
+            { "RX_DROPPED_RATE", "rx_dropped_rate",  "Receive drops/s",  "1/s", 2 }
+            { "TX_DROPPED_RATE", "tx_dropped_rate",  "Send drops/s",     "1/s", 2 }
+}
