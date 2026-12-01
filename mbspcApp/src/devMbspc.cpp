@@ -229,7 +229,7 @@ std::string hostnamePrefix()
             ch = static_cast<char>(ch - 'a' + 'A');
     }
 
-    std::string prefix = "SFRS:" + name + ":MBS";
+    std::string prefix = "SFRS:" + name + ":MBSPC";
     if (prefix.size() > maxPrefixLength)
         return {};
     return prefix;
@@ -352,7 +352,7 @@ void prepare(const iocshArgBuf*)
 
 void mbspcRegistrar()
 {
-    static const iocshArg prefix{"PV prefix (empty uses SFRS:<HOSTNAME>:MBS)", iocshArgString};
+    static const iocshArg prefix{"PV prefix (empty uses SFRS:<HOSTNAME>:MBSPC)", iocshArgString};
     static const iocshArg hostPeriod{"host/network seconds", iocshArgInt};
     static const iocshArg slowPeriod{"temperature/filesystem seconds", iocshArgInt};
     static const iocshArg label{"PV label", iocshArgString};

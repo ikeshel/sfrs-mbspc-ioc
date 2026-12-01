@@ -3,7 +3,7 @@
 
 on error break
 
-# PV prefix (empty uses SFRS:<HOSTNAME>:MBS), host/network interval,
+# PV prefix (empty uses SFRS:<HOSTNAME>:MBSPC), host/network interval,
 # and temperature/filesystem interval in seconds.
 mbspcConfigure("$(MBSPC_PREFIX=)", 15, 60)
 

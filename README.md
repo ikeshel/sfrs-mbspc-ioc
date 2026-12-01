@@ -15,7 +15,7 @@ bin/linux-x86_64/mbspc iocBoot/st.cmd
 
 To select a Base installation for one build, use `EPICS_BASE=/path/to/epics-base make`. With no environment setting, Make uses `EPICS_BASE` from `configure/RELEASE.local` if present, or defaults to `/usr/local/epics/base`.
 
-Run the IOC from the application directory. The example configuration uses the uppercase short system hostname to form `SFRS:<HOSTNAME>:MBS:` and monitors `/` and `/var/log`. For example, `x86l-259` publishes `SFRS:X86L-259:MBS:UPTIME`. For a readout PC, copy [the example host configuration](iocBoot/host.example.cmd) and configure these settings:
+Run the IOC from the application directory. The example configuration uses the uppercase short system hostname to form `SFRS:<HOSTNAME>:MBSPC:` and monitors `/` and `/var/log`. For example, `x86l-259` publishes `SFRS:X86L-259:MBSPC:UPTIME`. For a readout PC, copy [the example host configuration](iocBoot/host.example.cmd) and configure these settings:
 
 - Leave the first argument of `mbspcConfigure` empty to use the hostname. To override it, supply a unique prefix of up to 30 letters, digits, colons, underscores, or hyphens, with no trailing colon. The example config reads this override from `MBSPC_PREFIX`.
 - The DAQ interface name from `ip -br link`. Add one `mbspcAddInterface` line per interface to monitor.
@@ -38,8 +38,8 @@ Archive the hostname-based PVs to keep CPU, network, uptime, and filesystem hist
 
 | Canonical PV prefix | Chamber and detector | Proposed alias prefix |
 |---|---|---|
-| `SFRS:X86L-260:MBS:` | FMF1 MUSIC1 | `SFRS:FMF1:MUSIC1:MBSPC:` |
-| `SFRS:X86L-261:MBS:` | FHF1 MUSIC1 | `SFRS:FHF1:MUSIC1:MBSPC:` |
+| `SFRS:X86L-260:MBSPC:` | FMF1 MUSIC1 | `SFRS:FMF1:MUSIC1:MBSPC:` |
+| `SFRS:X86L-261:MBSPC:` | FHF1 MUSIC1 | `SFRS:FHF1:MUSIC1:MBSPC:` |
 
 A chamber alias will use the same metric suffix as the hostname-based PV. When a PC is replaced or reassigned, update the alias mapping on the IOC currently responsible for the chamber.
 
