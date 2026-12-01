@@ -63,6 +63,26 @@ A down link or missing required mount has a MAJOR alarm. Free space at or below 
 
 Missing readings and samples older than three polling intervals carry `READ/INVALID`. Use alarm severity when consuming a value. An unmounted required filesystem reports invalid capacity until it is mounted. A filesystem that is slow to respond has its own sampling thread, so other metrics continue to update.
 
+## Channel Access on a shared host
+
+On a MUSIC PC that also runs the HV IOC, give the MBSPC IOC its own Channel Access server port. If both IOCs share the configured port, EPICS can assign MBSPC a dynamic TCP port while both still share the UDP discovery port. This makes unicast searches unreliable. [EPICS Channel Access troubleshooting](https://docs.epics-controls.org/en/latest/ca-ref/troubleshooting.html#unicast-addresses-in-the-epics-ca-addr-list-does-not-reliably-contact-servers-sharing-the-same-udp-port-on-the-same-host)
+
+Use port `15064` where available. On each MUSIC PC, check that neither TCP nor UDP is listening on it. Exit the current MBSPC IOC before starting it on the new port.
+
+```sh
+ss -ltnu 'sport = :15064'
+env EPICS_CAS_SERVER_PORT=15064 bin/linux-x86_64/mbspc iocBoot/st.cmd
+```
+
+For a persistent setting, add `epicsEnvSet("EPICS_CAS_SERVER_PORT", "15064")` to that PC's `host.cmd`. The IOC loads it before `iocInit`. The same setting applies when systemd starts the IOC. In the IOC shell, `epicsEnvShow("RSRV_SERVER_PORT")` reports the TCP port that was actually bound.
+
+Append `x86l-260:15064 x86l-261:15064` to the existing Channel Access discovery list for operator clients and the archiver, using names or IP addresses that resolve from those machines. Channel Access uses UDP for discovery and TCP for data on port `15064`. From a client, verify the connection to the selected port with `cainfo`. [EPICS Channel Access configuration](https://docs.epics-controls.org/en/latest/ca-ref/configuration.html)
+
+```sh
+env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:15064 \
+  cainfo -w 3 SFRS:X86L-260:MBSPC:UPTIME
+```
+
 ## Start at boot and archive
 
 The [systemd unit](deploy/sfrs-mbspc-ioc.service) expects the built IOC under `/opt/sfrs-mbspc-ioc` and the per-host configuration at `/etc/sfrs-mbspc-ioc/host.cmd`. Include the binary, `db`, `dbd`, `iocBoot/st.cmd`, and the EPICS Base libraries at the build-time Base path in the boot image or persistent overlay. The unit runs as an unprivileged user. Ensure that account can traverse the configured filesystem paths.

@@ -3,6 +3,9 @@
 
 on error break
 
+# Set a free Channel Access server port if this PC also runs another IOC.
+# epicsEnvSet("EPICS_CAS_SERVER_PORT", "15064")
+
 # PV prefix (empty uses SFRS:<HOSTNAME>:MBSPC), host/network interval,
 # and temperature/filesystem interval in seconds.
 mbspcConfigure("$(MBSPC_PREFIX=)", 15, 60)
