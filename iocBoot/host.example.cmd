@@ -3,7 +3,8 @@
 
 on error break
 
-# Set a free Channel Access server port if this PC also runs another IOC.
+# MUSIC hosts x86l-260 and x86l-261 use Channel Access port 5068 by default.
+# Set EPICS_CAS_SERVER_PORT here to select an explicit port.
 # epicsEnvSet("EPICS_CAS_SERVER_PORT", "5068")
 
 # PV prefix (empty uses SFRS:<HOSTNAME>:MBSPC), host/network interval,

@@ -3,6 +3,7 @@
 
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <exception>
 #include <filesystem>
 #include <functional>
@@ -23,6 +24,7 @@
 #include <asDbLib.h>
 #include <biRecord.h>
 #include <dbAccess.h>
+#include <envDefs.h>
 #include <epicsExport.h>
 #include <epicsThread.h>
 #include <epicsTime.h>
@@ -213,7 +215,7 @@ bool validPvPart(std::string_view value, std::size_t limit, bool allowColon = fa
     return !allowColon || (value.front() != ':' && value.back() != ':');
 }
 
-std::string hostnamePrefix()
+std::string shortHostname()
 {
     char hostname[HOST_NAME_MAX + 1]{};
     if (gethostname(hostname, sizeof(hostname)) != 0)
@@ -221,13 +223,18 @@ std::string hostnamePrefix()
 
     std::string name(hostname);
     name = name.substr(0, name.find('.'));
-    if (!validPvPart(name, maxPrefixLength))
-        return {};
-
     for (char& ch : name) {
         if (ch >= 'a' && ch <= 'z')
             ch = static_cast<char>(ch - 'a' + 'A');
     }
+    return name;
+}
+
+std::string hostnamePrefix()
+{
+    const auto name = shortHostname();
+    if (!validPvPart(name, maxPrefixLength))
+        return {};
 
     std::string prefix = "SFRS:" + name + ":MBSPC";
     if (prefix.size() > maxPrefixLength)
@@ -346,8 +353,18 @@ void prepare(const iocshArgBuf*)
 
     std::error_code error;
     const auto accessFile = std::filesystem::absolute("db/mbspc.acf", error);
-    if (error || asSetFilename(accessFile.c_str()))
+    if (error || asSetFilename(accessFile.c_str())) {
         configError("could not set the read-only access security file");
+        return;
+    }
+
+    // The MUSIC nodes already run HV IOCs on the other CA ports.
+    const char* serverPort = std::getenv(EPICS_CAS_SERVER_PORT.name);
+    if (!serverPort || !*serverPort) {
+        const auto host = shortHostname();
+        if (host == "X86L-260" || host == "X86L-261")
+            epicsEnvSet(EPICS_CAS_SERVER_PORT.name, "5068");
+    }
 }
 
 void mbspcRegistrar()
@@ -371,7 +388,7 @@ void mbspcRegistrar()
     static const iocshFuncDef filesystemDef{"mbspcAddFilesystem", 4, filesystemArgs,
                                            "Monitor the filesystem at a path."};
     static const iocshFuncDef prepareDef{"mbspcPrepare", 0, nullptr,
-                                        "Validate the host configuration and set access security before iocInit."};
+                                        "Validate host configuration and set access security and CA defaults."};
 
     iocshRegister(&configureDef, configure);
     iocshRegister(&interfaceDef, addInterface);
