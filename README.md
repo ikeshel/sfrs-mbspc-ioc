@@ -67,19 +67,19 @@ Missing readings and samples older than three polling intervals carry `READ/INVA
 
 On a MUSIC PC that also runs the HV IOC, give the MBSPC IOC its own Channel Access server port. If both IOCs share the configured port, EPICS can assign MBSPC a dynamic TCP port while both still share the UDP discovery port. This makes unicast searches unreliable. [EPICS Channel Access troubleshooting](https://docs.epics-controls.org/en/latest/ca-ref/troubleshooting.html#unicast-addresses-in-the-epics-ca-addr-list-does-not-reliably-contact-servers-sharing-the-same-udp-port-on-the-same-host)
 
-Use port `15064` where available. On each MUSIC PC, check that neither TCP nor UDP is listening on it. Exit the current MBSPC IOC before starting it on the new port.
+The MUSIC PCs already use `5064` and `5066` for HV, so use `5068` for MBSPC where site policy permits it. IANA lists `5068/tcp` for Bitforest Data Service and `5068/udp` as reserved. On each MUSIC PC, check that neither TCP nor UDP is listening on `5068`. Exit the current MBSPC IOC before starting it on the new port. [IANA port registry](https://www.iana.org/assignments/service-names-port-numbers?search=5068)
 
 ```sh
-ss -ltnu 'sport = :15064'
-env EPICS_CAS_SERVER_PORT=15064 bin/linux-x86_64/mbspc iocBoot/st.cmd
+ss -ltnu 'sport = :5068'
+env EPICS_CAS_SERVER_PORT=5068 bin/linux-x86_64/mbspc iocBoot/st.cmd
 ```
 
-For a persistent setting, add `epicsEnvSet("EPICS_CAS_SERVER_PORT", "15064")` to that PC's `host.cmd`. The IOC loads it before `iocInit`. The same setting applies when systemd starts the IOC. In the IOC shell, `epicsEnvShow("RSRV_SERVER_PORT")` reports the TCP port that was actually bound.
+For a persistent setting, add `epicsEnvSet("EPICS_CAS_SERVER_PORT", "5068")` to that PC's `host.cmd`. The IOC loads it before `iocInit`. The same setting applies when systemd starts the IOC. In the IOC shell, `epicsEnvShow("RSRV_SERVER_PORT")` reports the TCP port that was actually bound.
 
-Append `x86l-260:15064 x86l-261:15064` to the existing Channel Access discovery list for operator clients and the archiver, using names or IP addresses that resolve from those machines. Channel Access uses UDP for discovery and TCP for data on port `15064`. From a client, verify the connection to the selected port with `cainfo`. [EPICS Channel Access configuration](https://docs.epics-controls.org/en/latest/ca-ref/configuration.html)
+Append `x86l-260:5068 x86l-261:5068` to the existing Channel Access discovery list for operator clients and the archiver, using names or IP addresses that resolve from those machines. Channel Access uses UDP for discovery and TCP for data on port `5068`. From a client, verify the connection to the selected port with `cainfo`. [EPICS Channel Access configuration](https://docs.epics-controls.org/en/latest/ca-ref/configuration.html)
 
 ```sh
-env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:15064 \
+env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:5068 \
   cainfo -w 3 SFRS:X86L-260:MBSPC:UPTIME
 ```
 
