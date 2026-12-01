@@ -14,7 +14,9 @@
 #include <string_view>
 #include <utility>
 
+#include <limits.h>
 #include <net/if.h>
+#include <unistd.h>
 
 #include <aiRecord.h>
 #include <alarm.h>
@@ -196,6 +198,8 @@ void configError(const char* message)
     iocshSetError(1);
 }
 
+constexpr std::size_t maxPrefixLength = 30;
+
 bool validPvPart(std::string_view value, std::size_t limit, bool allowColon = false)
 {
     if (value.empty() || value.size() > limit)
@@ -209,16 +213,45 @@ bool validPvPart(std::string_view value, std::size_t limit, bool allowColon = fa
     return !allowColon || (value.front() != ':' && value.back() != ':');
 }
 
+std::string hostnamePrefix()
+{
+    char hostname[HOST_NAME_MAX + 1]{};
+    if (gethostname(hostname, sizeof(hostname)) != 0)
+        return {};
+
+    std::string name(hostname);
+    name = name.substr(0, name.find('.'));
+    if (!validPvPart(name, maxPrefixLength))
+        return {};
+
+    for (char& ch : name) {
+        if (ch >= 'a' && ch <= 'z')
+            ch = static_cast<char>(ch - 'a' + 'A');
+    }
+
+    std::string prefix = "SFRS:" + name + ":MBS";
+    if (prefix.size() > maxPrefixLength)
+        return {};
+    return prefix;
+}
+
 void configure(const iocshArgBuf* args)
 {
-    const std::string prefix = args[0].sval ? args[0].sval : "";
+    std::string prefix = args[0].sval ? args[0].sval : "";
     const int hostSeconds = args[1].ival;
     const int slowSeconds = args[2].ival;
     if (configuration.started || !configuration.prefix.empty()) {
         configError("mbspcConfigure must run once before iocInit");
         return;
     }
-    if (!validPvPart(prefix, 30, true) || hostSeconds < 1 || slowSeconds < 1) {
+    if (prefix.empty()) {
+        prefix = hostnamePrefix();
+        if (prefix.empty()) {
+            configError("cannot derive a PV prefix from the system hostname; set an explicit prefix");
+            return;
+        }
+    }
+    if (!validPvPart(prefix, maxPrefixLength, true) || hostSeconds < 1 || slowSeconds < 1) {
         configError("use a PV prefix of up to 30 characters and positive sampling intervals");
         return;
     }
@@ -319,7 +352,7 @@ void prepare(const iocshArgBuf*)
 
 void mbspcRegistrar()
 {
-    static const iocshArg prefix{"PV prefix", iocshArgString};
+    static const iocshArg prefix{"PV prefix (empty uses SFRS:<HOSTNAME>:MBS)", iocshArgString};
     static const iocshArg hostPeriod{"host/network seconds", iocshArgInt};
     static const iocshArg slowPeriod{"temperature/filesystem seconds", iocshArgInt};
     static const iocshArg label{"PV label", iocshArgString};

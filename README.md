@@ -15,15 +15,15 @@ bin/linux-x86_64/mbspc iocBoot/st.cmd
 
 To select a Base installation for one build, use `EPICS_BASE=/path/to/epics-base make`. With no environment setting, Make uses `EPICS_BASE` from `configure/RELEASE.local` if present, or defaults to `/usr/local/epics/base`.
 
-Run the IOC from the application directory. The example configuration publishes under `SFRS:MBS:TEST` and monitors `/` and `/var/log`. For a readout PC, copy [the example host configuration](iocBoot/host.example.cmd) and set:
+Run the IOC from the application directory. The example configuration uses the uppercase short system hostname to form `SFRS:<HOSTNAME>:MBS:` and monitors `/` and `/var/log`. For example, `x86l-259` publishes `SFRS:X86L-259:MBS:UPTIME`. For a readout PC, copy [the example host configuration](iocBoot/host.example.cmd) and configure these settings:
 
-- A unique PV prefix, for example `SFRS:MBS:X86L132`. Use up to 30 letters, digits, colons, underscores, or hyphens.
+- Leave the first argument of `mbspcConfigure` empty to use the hostname. To override it, supply a unique prefix of up to 30 letters, digits, colons, underscores, or hyphens, with no trailing colon. The example config reads this override from `MBSPC_PREFIX`.
 - The DAQ interface name from `ip -br link`. Add one `mbspcAddInterface` line per interface to monitor.
 - The paths used for system, log, and local or separately mounted data storage. Add one `mbspcAddFilesystem` line per path. Use `1` for a path that must be mounted, such as a separate data volume, and `0` for an ordinary directory such as `/var/log`. Labels in PV names use up to eight letters, digits, underscores, or hyphens.
 
 ```iocsh
 on error break
-mbspcConfigure("SFRS:MBS:X86L132", 15, 60)
+mbspcConfigure("", 15, 60)
 mbspcAddInterface("DAQ", "enp2s0")
 mbspcAddFilesystem("ROOT", "/", 0)
 mbspcAddFilesystem("LOG", "/var/log", 0)
@@ -31,6 +31,17 @@ mbspcAddFilesystem("DATA", "/mnt/daq", 1)
 ```
 
 Set `MBSPC_CONFIG` to the absolute path of this file before starting the IOC. In the example, CPU, memory, swap, uptime, and network metrics update every 15 seconds. Temperature and filesystem metrics update every 60 seconds. CPU utilization and counter rates need two samples to become valid.
+
+## Host names and chamber aliases
+
+Archive the hostname-based PVs to keep CPU, network, uptime, and filesystem history tied to the same PC when chamber assignments change. Use chamber aliases on operator displays so staff can find the readout PC from the detector name. The confirmed assignments and proposed alias prefixes are:
+
+| Canonical PV prefix | Chamber and detector | Proposed alias prefix |
+|---|---|---|
+| `SFRS:X86L-260:MBS:` | FMF1 MUSIC1 | `SFRS:FMF1:MUSIC1:MBSPC:` |
+| `SFRS:X86L-261:MBS:` | FHF1 MUSIC1 | `SFRS:FHF1:MUSIC1:MBSPC:` |
+
+A chamber alias will use the same metric suffix as the hostname-based PV. When a PC is replaced or reassigned, update the alias mapping on the IOC currently responsible for the chamber.
 
 ## Process variables
 

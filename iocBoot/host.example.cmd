@@ -3,8 +3,9 @@
 
 on error break
 
-# PV prefix, host/network interval, temperature/filesystem interval (seconds).
-mbspcConfigure("$(MBSPC_PREFIX=SFRS:MBS:TEST)", 15, 60)
+# PV prefix (empty uses SFRS:<HOSTNAME>:MBS), host/network interval,
+# and temperature/filesystem interval in seconds.
+mbspcConfigure("$(MBSPC_PREFIX=)", 15, 60)
 
 # Labels appear in PV names. Configure the interface that carries DAQ traffic.
 # mbspcAddInterface("DAQ", "enp2s0")
