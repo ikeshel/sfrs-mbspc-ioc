@@ -34,7 +34,7 @@ Set `MBSPC_CONFIG` to the absolute path of this file before starting the IOC. In
 
 ## Host names and chamber aliases
 
-Archive the hostname-based PVs to keep CPU, network, uptime, and filesystem history tied to the same PC when chamber assignments change. Use chamber aliases on operator displays so staff can find the readout PC from the detector name. The confirmed assignments and proposed alias prefixes are:
+Archive the hostname-based PVs to keep CPU, network, uptime, and filesystem history tied to the same PC when chamber assignments change. Use chamber aliases on operator displays so staff can find the readout PC from the detector name. These are the confirmed MUSIC assignments and their proposed alias prefixes.
 
 | Canonical PV prefix | Chamber and detector | Proposed alias prefix |
 |---|---|---|
@@ -42,6 +42,27 @@ Archive the hostname-based PVs to keep CPU, network, uptime, and filesystem hist
 | `SFRS:X86L-261:MBSPC:` | FHF1 MUSIC1 | `SFRS:FHF1:MUSIC1:MBSPC:` |
 
 A chamber alias will use the same metric suffix as the hostname-based PV. When a PC is replaced or reassigned, update the alias mapping on the IOC currently responsible for the chamber.
+
+### SCIFI readout hosts
+
+The December 7, 2026 Detector Node MBS PC assignment workbook gives these SCIFI assignments. On each host, MBSPC uses Channel Access port `5064` by default and forms the `SFRS:<HOSTNAME>:MBSPC:` prefix with the hostname in uppercase.
+
+| Chamber | Detector | MBS PC |
+|---|---|---|
+| FPF2 | SCIFI1 | `x86l-232` |
+| FPF2 | SCIFI2 | `x86l-233` |
+| FPF3 | SCIFI1 | `x86l-234` |
+| FPF4 | SCIFI1 | `x86l-235` |
+| FPF4 | SCIFI2 | `x86l-237` |
+| FMF1 | SCIFI1 | `x86l-245` |
+| FMF1 | SCIFI2 | `x86l-246` |
+| FMF2 | SCIFI1 | `x86l-247` |
+| FMF2 | SCIFI2 | `x86l-248` |
+| FMF3 | SCIFI1 | `x86l-249` |
+| FMF3 | SCIFI2 | `x86l-250` |
+| FHF1 | SCIFI1 | `x86l-251` |
+| FHF1 | SCIFI2 | `x86l-252` |
+| FHF1 | SCIFI3 | `x86l-253` |
 
 ## Process variables
 
