@@ -153,4 +153,6 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now sfrs-mbspc-ioc.service
 ```
 
-Run `dbl` from the interactive IOC shell to list the exact PVs for that host. Add those PVs to the site's EPICS Archiver Appliance. Start with the collector intervals for numeric trends and archive link, mount, read-only state, and alarm changes on change. Verify the archiver can reach each host's `UPTIME` and that the time series appears. The IOC publishes the PVs and their alarm severity. The Archiver Appliance stores the history.
+Use the [MBSPC registration list](deploy/mbspc_pv_list.txt) as the `--pv_file` input to the site's `register_pvs.py`. It contains the default host, `ROOT`, and `LOG` PVs for active MBS PCs in hostname order. Run `dbl` from the interactive IOC shell to confirm names and identify any additional PVs on hosts with custom network or filesystem labels.
+
+Start with the collector intervals for numeric trends and archive link, mount, read-only state, and alarm changes on change. Verify the archiver can reach each host's `UPTIME` and that the time series appears. The IOC publishes the PVs and their alarm severity. The Archiver Appliance stores the history.
