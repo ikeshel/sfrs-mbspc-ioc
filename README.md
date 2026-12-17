@@ -119,6 +119,29 @@ env EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CA_ADDR_LIST=x86l-260:5064 \
 
 ## Start at boot and archive
 
+### User service with GNU Screen on the MBS PCs
+
+For the shared `ikeshel` deployment, use the built checkout configured in
+`~/sfrs-mncl/config/screen_iocs.yaml`. The supervisor installer in
+`~/sfrs-mncl` must support `--project-ioc`. Run from the MBSPC project root
+on each PC. The installer checks lingering and enables only `ioc_mbs` on port
+5064. It leaves an already supervised MBSPC process running.
+
+```bash
+./scripts/install_service.sh --dry-run
+./scripts/install_service.sh
+systemctl --user status sfrs-ioc@ioc_mbs.service
+```
+
+The dry run checks eligibility and conflicts without changing services. For
+unattended startup, check `loginctl show-user ikeshel -p Linger` for
+`Linger=yes` and make sure the shared home is available at boot. Attach with
+`screen -r ioc_mbs` and detach with **Ctrl+A**, then **D**. Use
+`systemctl --user stop sfrs-ioc@ioc_mbs.service` for an intentional stop.
+Do not install the system service below alongside the user service.
+
+### Alternative system service under /opt
+
 The [systemd unit](deploy/sfrs-mbspc-ioc.service) expects the built IOC under `/opt/sfrs-mbspc-ioc` and the per-host configuration at `/etc/sfrs-mbspc-ioc/host.cmd`. Include the binary, `db`, `dbd`, `iocBoot/st.cmd`, and the EPICS Base libraries at the build-time Base path in the boot image or persistent overlay. The unit runs as an unprivileged user. Ensure that account can traverse the configured filesystem paths.
 
 ```sh
